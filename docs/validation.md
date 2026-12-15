@@ -75,3 +75,17 @@ ros2 launch rm2027_nav task2_nav.launch.py
 ```
 
 `gzserver`、`gzclient`、RViz2、AMCL、Nav2 和 mission node 均正常启动，最终同样输出 `MISSION_COMPLETE`。由于当前以 SSH 方式自动化运行，VM 的 Wayland 桌面截图权限受限，因此没有把桌面录屏作为自动回归项。
+
+## 干净克隆验证
+
+为验证 README 的克隆和编译步骤，将本地 Git 仓库重新克隆到 `/tmp/rm2027_clean_ws`，执行：
+
+```bash
+git clone ~/rm2027_nav_ws /tmp/rm2027_clean_ws
+cd /tmp/rm2027_clean_ws
+source /opt/ros/humble/setup.bash
+colcon build --symlink-install
+source install/setup.bash
+```
+
+编译成功，随后从干净克隆中启动任务一（无界面模式），机器人成功生成，官方地图成功加载，`/map`、`/scan`、`/odom`、`/cmd_vel` 均正常出现。
