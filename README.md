@@ -2,6 +2,8 @@
 
 本项目为 RMUL2027 视觉组导航组考核的个人提交工程。使用 Ubuntu 22.04、ROS 2 Humble、Gazebo Classic 11 和 Navigation2，在官方 `RMUL2027_3v3_map` 上完成了机器人仿真、地图加载、程序设置初始位姿、单点导航和路点导航。
 
+提交仓库：<https://github.com/wuruiyuan79-oss/rm>
+
 ## 完成情况
 
 | 考核任务 | 实现 | 启动文件 |
@@ -46,7 +48,7 @@ sudo apt install -y \
 本仓库本身就是一个完整的 ROS 2 工作空间（仓库根目录包含 `src/rm2027_nav`）。克隆后直接编译：
 
 ```bash
-git clone <你的仓库地址> ~/rm2027_nav_ws
+git clone https://github.com/wuruiyuan79-oss/rm.git ~/rm2027_nav_ws
 cd ~/rm2027_nav_ws
 source /opt/ros/humble/setup.bash
 colcon build --symlink-install
