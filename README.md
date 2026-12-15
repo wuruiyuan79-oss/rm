@@ -1,8 +1,88 @@
-# 雲笈 RM2027 视觉组考核 · 导航组
+# 雲笈 RM2027 视觉组考核（自瞄组 / 导航组）
+
+本仓库包含两个方向的考核代码，二者可任选其一：
+
+- **自瞄组**：`auto_aim/`（C++17 + OpenCV），下文「自瞄组」节
+- **导航组**：`src/rm2027_nav/`（ROS 2 Humble），下文「导航组」节
+
+提交仓库：<https://github.com/wuruiyuan79-oss/rm>
+
+---
+
+# 自瞄组
+
+代码位于 `auto_aim/`，完整说明见 [auto_aim/README.md](auto_aim/README.md)。
+
+## 依赖
+
+- Ubuntu 22.04
+- C++17（g++ 11）
+- CMake ≥ 3.16
+- OpenCV 4.x：`sudo apt install -y libopencv-dev cmake build-essential`
+
+## 编译
+
+```bash
+cd auto_aim
+cmake -B build -S .
+cmake --build build -j
+```
+
+## 编译产物
+
+| 任务 | 可执行文件 |
+| --- | --- |
+| 任务一：装甲板识别（绿色四边形框 + red/blue） | `auto_aim/build/auto_aim` |
+| 任务二：PnP 解算显示 + 0.1 s 预测点 | `auto_aim/build/auto_aim` |
+
+## 运行
+
+```bash
+./build/auto_aim <测试视频路径> [选项]
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `--flip-v` | 输入画面垂直翻转（视频名带 flipV 时可加） |
+| `--save <路径>` | 另存带标注的视频 |
+| `--no-display` | 不弹窗 |
+| `--template <路径>` | 自定义数字 3 模板（默认 `assets/template3.png`） |
+
+示例：
+
+```bash
+./build/auto_aim ~/rm2027_auto_aim_data/red3_near_flipV.avi
+```
+
+## 完成情况
+
+| 考核任务 | 实现 |
+| --- | --- |
+| 任务一：识别 RMU2026 3 号小装甲板 | 白色高亮核心 + HSV 灯条检测、灯条配对、透视矫正后用数字 3 模板校验；在 640×640 视频中绘制**绿色空心四边形**（四角点为左右灯条外侧四角） |
+| 任务一：红蓝分辨 | 统计灯条周围 9 px 环内红/蓝像素占比，显示 `red` / `blue` |
+| 任务二：PnP 解算并显示 | 板面 13.5 cm × 5.6 cm，`fx=fy=1739`、`cx=cy=320`、畸变 0；`solvePnPGeneric(SOLVEPNP_IPPE)` 选与上一帧连续的解，显示 `tvec`、`rvec`、欧拉角与重投影误差 |
+| 任务二：预测 0.1 s 后中心 | 由 PnP 位置序列平滑估计 3D 速度，`p + v×0.1` 投影回图像，画**红色空心圆** |
+
+## 验证
+
+Ubuntu 22.04.5 + OpenCV 4.5.4，无界面模式跑完整视频：
+
+| 视频 | 总帧数 | 检测到装甲板帧数 | 其中数字 3 匹配 |
+| --- | --- | --- | --- |
+| red3_near_flipV.avi | 3196 | 2766 | 2677 |
+| blue3_near_flipV.avi | 2128 | 2084 | 2002 |
+
+示例（`auto_aim/docs/`）：
+
+![red sample](auto_aim/docs/sample_red.jpg)
+![blue sample](auto_aim/docs/sample_blue.jpg)
+
+---
+
+# 导航组
 
 本项目为 RMUL2027 视觉组导航组考核的个人提交工程。使用 Ubuntu 22.04、ROS 2 Humble、Gazebo Classic 11 和 Navigation2，在官方 `RMUL2027_3v3_map` 上完成了机器人仿真、地图加载、程序设置初始位姿、单点导航和路点导航。
 
-提交仓库：<https://github.com/wuruiyuan79-oss/rm>
 
 ## 完成情况
 
