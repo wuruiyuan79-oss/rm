@@ -104,3 +104,7 @@ Ubuntu 22.04.5 + OpenCV 4.5.4，`--no-display` 跑完整测试视频：
 
 ![red sample](docs/sample_red.jpg)
 ![blue sample](docs/sample_blue.jpg)
+
+程序运行界面（`--flip-v` 测试视频，绿色识别框 + red 标签 + PnP 数值 + 红色预测点）：
+
+![gui screenshot](docs/screenshot_gui.jpg)
