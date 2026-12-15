@@ -1,0 +1,14 @@
+Task 2 headless validation (run 2026-12-15, route: red start -> single goal -> 3 waypoints)
+Command: ros2 launch rm2027_nav task2_nav.launch.py use_gui:=false use_rviz:=false
+============================================================
+[spawn_entity.py-12] [INFO] [1797311666.367433176] [spawn_rm2027_robot]: Spawn status: SpawnEntity: Successfully spawned entity [rm2027_bot]
+[mission_node.py-17] [INFO] [1797311669.661881352] [mission_node]: RM2027 navigation mission: publishing initial pose (1.20, 7.00, yaw=-0.4978)
+[amcl-15] [INFO] [1797311669.663574733] [amcl]: initialPoseReceived
+[mission_node.py-17] [INFO] [1797311675.682901100] [mission_node]: Nav2 is ready for use!
+[mission_node.py-17] [INFO] [1797311675.683261248] [mission_node]: Nav2 is active; starting programmatic navigation
+[mission_node.py-17] [INFO] [1797311675.683933982] [mission_node]: Single goal -> (6.20, 5.80)
+[mission_node.py-17] [INFO] [1797311716.249755906] [mission_node]: single goal result: SUCCEEDED
+[mission_node.py-17] [INFO] [1797311716.250234654] [mission_node]: Waypoint navigation -> (6.80, 6.60), (5.20, 6.40), (5.00, 5.20)
+[mission_node.py-17] [INFO] [1797311716.251240435] [mission_node]: Following 3 goals....
+[mission_node.py-17] [INFO] [1797311764.236055705] [mission_node]: waypoints result: SUCCEEDED
+[mission_node.py-17] [INFO] [1797311764.236571826] [mission_node]: MISSION_COMPLETE: initial pose + single goal + waypoints

@@ -1,0 +1,42 @@
+Task 1 validation (2026-12-15, Ubuntu 22.04.5, ROS 2 Humble, Gazebo 11.10.2)
+Command: ros2 launch rm2027_nav task1_sim.launch.py use_gui:=false use_rviz:=false
+============================================================================
+
+Robot spawn
+  Spawn status: SpawnEntity: Successfully spawned entity [rm2027_bot]
+  gazebo_ros_diff_drive: wheel separation 0.340000 m, diameter 0.120000 m
+  gazebo_ros_diff_drive: subscribed to /cmd_vel, publishing /odom and odom->base_footprint
+
+Official map
+  Read map .../maps/RMUL2027_3v3_map/RMUL2027_3v3_map.pgm:
+  512 X 352 map @ 0.025 m/cell
+  resolution 0.025, origin [-0.4, -0.4, 0]
+  map_server lifecycle: active
+
+Topics available
+  /cmd_vel
+  /map
+  /odom
+  /scan
+
+TF before control input (odom -> base_footprint)
+  Translation: [1.200, 7.000, 0.003]
+  RPY (degree): [0.000, -0.407, -28.517]
+
+Control input
+  Published geometry_msgs/msg/Twist {linear.x: 0.2} on /cmd_vel at 10 Hz for about 3 s,
+  then published a zero Twist to stop.
+
+TF after control input (odom -> base_footprint)
+  Translation: [1.732, 6.711, 0.003]
+  RPY (degree): [-0.000, -0.000, -28.533]
+
+Lidar sample
+  /scan frame_id: laser_link
+  angle_min: -3.14159 rad, angle_max: 3.14159 rad
+  angle_increment: 0.0175019 rad
+
+Expected result
+  The robot is spawned at the red start point, the official map is active,
+  and /cmd_vel moves the robot. The forward direction matches the initial
+  yaw of about -28.5 degrees toward the central capture zone.

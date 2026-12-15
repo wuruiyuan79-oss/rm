@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Gazebo Classic 11 用的场地世界。几何与 gz-sim 版（rmul_2027.sdf）一致，
+     只把 gz-sim 专用插件换成 Classic 的写法，并去掉包内自带的机器人。
+     内场 12 m × 8 m，以内侧西南角为 (0,0)：红方在西北、蓝方在东南。 -->
+<sdf version="1.6">
+  <world name="rmul_2027">
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- 地平面稍低一点，避免和场地网格 z-fighting -->
+    <include>
+      <uri>model://ground_plane</uri>
+      <pose>0 0 -0.01 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://rmul_2027</uri>
+      <name>rmul_2027</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <scene>
+      <ambient>0.75 0.75 0.75 1</ambient>
+      <background>0.16 0.17 0.19 1</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <light name="arena_light" type="directional">
+      <pose>6 4 10 0 0 0</pose>
+      <direction>-0.3 0.2 -1</direction>
+      <diffuse>0.45 0.45 0.45 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+    </light>
+  </world>
+</sdf>
