@@ -168,7 +168,7 @@ TF 关系：`map -> odom -> base_footprint -> base_link -> laser_link`。
 - 用 `/cmd_vel` 发送前进速度后，`odom -> base_footprint` 的位置从 `(1.20, 7.00)` 移动到约 `(1.61, 6.78)`；
 - `task2_nav.launch.py` 全程自动设置初始位姿，无需操作 RViz 的 2D Pose Estimate；
 - 终端出现 `MISSION_COMPLETE: initial pose + single goal + waypoints`。
-- 2026-12-15 连续做了 4 次无界面回归（每次都重新启动仿真和 Nav2），单点导航和路点导航均为 `SUCCEEDED`；连同此前的全流程验证，共 5 次完整任务成功。
+- 2026-12-15 连续做了 4 次无界面回归（每次都重新启动仿真和 Nav2），单点导航和路点导航均为 `SUCCEEDED`；另做 1 次默认 GUI 全流程（同时启动 `gzclient` 和 RViz2），同样完成全部任务。
 
 日志摘要保存在 `docs/` 目录中（见 `docs/task1_check.txt`、`docs/task2_mission.txt`、`docs/validation.md`）。
 

@@ -44,6 +44,7 @@ ros2 launch rm2027_nav task2_nav.launch.py use_gui:=false use_rviz:=false
 | 运行 | 单点导航 | 路点导航 | 结果 |
 | --- | --- | --- | --- |
 | 手动全流程验证 | SUCCEEDED | SUCCEEDED | `MISSION_COMPLETE` |
+| 默认 GUI 全流程验证 | SUCCEEDED | SUCCEEDED | `MISSION_COMPLETE` |
 | 连续回归 1 | SUCCEEDED | SUCCEEDED | `MISSION_COMPLETE` |
 | 连续回归 2 | SUCCEEDED | SUCCEEDED | `MISSION_COMPLETE` |
 | 连续回归 3 | SUCCEEDED | SUCCEEDED | `MISSION_COMPLETE` |
@@ -65,4 +66,12 @@ MISSION_COMPLETE: initial pose + single goal + waypoints
 
 ## 关于界面
 
-默认 `use_gui:=true`、`use_rviz:=true` 会同时启动 `gzclient` 和 RViz2。为了做可重复的自动回归，以上测试使用 `use_gui:=false use_rviz:=false` 的无界面模式；无界面模式已经覆盖机器人、地图、传感器、AMCL、Nav2 导航和 mission node 全链路。界面启动在虚拟机桌面环境中应使用默认参数。
+默认 `use_gui:=true`、`use_rviz:=true` 会同时启动 `gzclient` 和 RViz2。为了做可重复的自动回归，连续回归使用 `use_gui:=false use_rviz:=false` 的无界面模式；无界面模式已经覆盖机器人、地图、传感器、AMCL、Nav2 导航和 mission node 全链路。
+
+另外在虚拟机桌面环境执行了一次不带额外参数的默认启动：
+
+```bash
+ros2 launch rm2027_nav task2_nav.launch.py
+```
+
+`gzserver`、`gzclient`、RViz2、AMCL、Nav2 和 mission node 均正常启动，最终同样输出 `MISSION_COMPLETE`。由于当前以 SSH 方式自动化运行，VM 的 Wayland 桌面截图权限受限，因此没有把桌面录屏作为自动回归项。
